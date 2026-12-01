@@ -1,11 +1,23 @@
-.app-card[data-id="Docker.DockerDesktop"]{isolation:isolate;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .25s ease,background-color .25s ease}
-.app-card[data-id="Docker.DockerDesktop"]::before{position:absolute;z-index:-1;width:18px;height:18px;right:19px;content:"";border-radius:50%;background:radial-gradient(circle,#248df45c 0,#2496ed20 48%,transparent 70%);opacity:0;transform:scale(.3);pointer-events:none}
-.app-card[data-id="Docker.DockerDesktop"].docker-celebrate{animation:docker-card-pop .62s cubic-bezier(.2,.9,.25,1);box-shadow:0 14px 32px #2496ed24,0 0 0 1px #2496ed}
-.app-card[data-id="Docker.DockerDesktop"].docker-celebrate::before{animation:docker-ripple .72s ease-out}
-.app-card[data-id="Docker.DockerDesktop"].docker-celebrate .app-icon{animation:docker-icon-bob .62s cubic-bezier(.2,.9,.25,1)}
-.app-card[data-id="Docker.DockerDesktop"].docker-celebrate .check{animation:docker-check-spring .58s cubic-bezier(.18,1.5,.35,1)}
-@keyframes docker-card-pop{0%{transform:scale(1)}35%{transform:translateY(-4px) scale(1.018)}68%{transform:translateY(1px) scale(.997)}100%{transform:translateY(0) scale(1)}}
-@keyframes docker-ripple{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(18)}}
-@keyframes docker-icon-bob{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-5px) rotate(-3deg)}70%{transform:translateY(1px) rotate(1deg)}}
-@keyframes docker-check-spring{0%{transform:scale(.25) rotate(-20deg)}65%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
-@media(prefers-reduced-motion:reduce){.app-card[data-id="Docker.DockerDesktop"],.app-card[data-id="Docker.DockerDesktop"]::before,.app-card[data-id="Docker.DockerDesktop"] .app-icon,.app-card[data-id="Docker.DockerDesktop"] .check{animation:none!important;transition-duration:.01ms}}
+.app-card{isolation:isolate;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .25s ease,background-color .25s ease}
+.app-card::before{position:absolute;z-index:-1;width:18px;height:18px;right:19px;content:"";border-radius:50%;background:radial-gradient(circle,#248df45c 0,#2496ed20 48%,transparent 70%);opacity:0;transform:scale(.3);pointer-events:none}
+.app-card.selection-celebrate{animation:selection-card-pop .62s cubic-bezier(.2,.9,.25,1);box-shadow:0 14px 32px #2496ed24,0 0 0 1px #2496ed}
+.app-card.selection-celebrate::before{animation:selection-ripple .72s ease-out}
+.app-card.selection-celebrate .app-icon{animation:selection-icon-bob .62s cubic-bezier(.2,.9,.25,1)}
+.app-card.selection-celebrate .check{animation:selection-check-spring .58s cubic-bezier(.18,1.5,.35,1)}
+
+.pack,.filter,.show-more,.button,.nav-cta,.theme-toggle,.os-switch button,.tray-actions button{transform:translateY(0) scale(1);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease,color .22s ease}
+.pack:hover,.show-more:hover,.button:hover,.nav-cta:hover,.theme-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 24px #17334d18}
+.filter:hover,.os-switch button:hover,.tray-actions button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #17334d12}
+.pack:active,.filter:active,.show-more:active,.button:active,.nav-cta:active,.theme-toggle:active,.os-switch button:active,.tray-actions button:active,.app-card:active{transform:translateY(1px) scale(.97);transition-duration:.08s}
+.filter.active{box-shadow:0 5px 14px #07111f20}
+.os-switch button.active{box-shadow:0 4px 12px #17334d18}
+.button.primary,.tray-actions .download{position:relative;overflow:hidden}
+.button.primary::after,.tray-actions .download::after{position:absolute;inset:-80% auto -80% -45%;width:32%;content:"";background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(18deg);transition:left .5s ease;pointer-events:none}
+.button.primary:hover::after,.tray-actions .download:hover::after{left:120%}
+button:focus-visible,.button:focus-visible,.nav-cta:focus-visible{outline:3px solid #62a9ff;outline-offset:3px}
+
+@keyframes selection-card-pop{0%{transform:scale(1)}35%{transform:translateY(-4px) scale(1.018)}68%{transform:translateY(1px) scale(.997)}100%{transform:translateY(0) scale(1)}}
+@keyframes selection-ripple{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(18)}}
+@keyframes selection-icon-bob{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-5px) rotate(-3deg)}70%{transform:translateY(1px) rotate(1deg)}}
+@keyframes selection-check-spring{0%{transform:scale(.25) rotate(-20deg)}65%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.app-card,.app-card::before,.app-card .app-icon,.app-card .check,.pack,.filter,.show-more,.button,.nav-cta,.theme-toggle,.os-switch button,.tray-actions button{animation:none!important;transition-duration:.01ms!important;transform:none!important}}
