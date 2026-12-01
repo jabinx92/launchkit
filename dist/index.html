@@ -18,23 +18,24 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="logos.css">
+  <link rel="stylesheet" href="enhancements.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LaunchKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free tool to create one winget-powered installer for multiple Windows apps."}</script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="LaunchKit home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Launch<span>Kit</span></span></a>
     <nav aria-label="Primary navigation"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#about">About</a></nav>
-    <a class="nav-cta" href="#apps">Build my kit</a>
+    <div class="header-tools"><div class="os-switch" role="group" aria-label="Choose operating system"><button class="active" data-os="windows" type="button">⊞ <span>Windows</span></button><button data-os="mac" type="button">● <span>Mac</span></button></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button></div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><span></span> Free forever · No account needed</div>
-        <h1>Your new PC.<br><em>Ready in minutes.</em></h1>
+        <h1>Your new <span id="device-name">PC</span>.<br><em>Ready in minutes.</em></h1>
         <p class="hero-lede">Choose the apps you love. We’ll create one clean installer that fetches the latest stable versions—without the busywork.</p>
         <div class="hero-actions"><a class="button primary" href="#apps">Choose your apps</a><a class="button secondary" href="#how">See how it works</a></div>
-        <div class="trust-row"><span>✓ Latest stable versions</span><span>✓ No bundled junk</span><span>✓ Powered by winget</span></div>
+        <div class="trust-row"><span>✓ Latest stable versions</span><span>✓ No bundled junk</span><span id="powered-by">✓ Powered by winget</span></div>
       </div>
       <div class="hero-visual" aria-label="Preview of the LaunchKit app selection experience">
         <div class="window">
@@ -47,7 +48,7 @@
             <div class="download-preview"><span><b>Ready when you are</b><small>One small script. All your apps.</small></span><strong>Download kit</strong></div>
           </div>
         </div>
-        <div class="float-badge badge-one"><span>✓</span><div><b>Always current</b><small>winget checks at install time</small></div></div>
+        <div class="float-badge badge-one"><span>✓</span><div><b>Always current</b><small id="package-check">winget checks at install time</small></div></div>
         <div class="float-badge badge-two"><span>⚡</span><div><b>6 apps</b><small>ready to install</small></div></div>
       </div>
     </section>
@@ -67,10 +68,10 @@
       <div class="section-heading centered"><div><span class="kicker">SIMPLE BY DESIGN</span><h2>From empty desktop to ready to go</h2><p>Three small steps. No account, no subscription, no confusing setup.</p></div></div>
       <div class="steps">
         <article><span class="step-icon">⌕</span><small>STEP 1</small><h3>Choose your apps</h3><p>Pick individual programs or use a starter pack made for work, gaming, or development.</p></article>
-        <article><span class="step-icon">↓</span><small>STEP 2</small><h3>Download your kit</h3><p>LaunchKit creates a readable PowerShell script containing only your selected app IDs.</p></article>
-        <article><span class="step-icon">⚡</span><small>STEP 3</small><h3>Run it once</h3><p>Right-click the file, run with PowerShell, and winget fetches each latest stable app.</p></article>
+        <article><span class="step-icon">↓</span><small>STEP 2</small><h3>Download your kit</h3><p id="step-two-copy">LaunchKit creates a readable PowerShell script containing only your selected app IDs.</p></article>
+        <article><span class="step-icon">⚡</span><small>STEP 3</small><h3>Run it once</h3><p id="step-three-copy">Right-click the file, run with PowerShell, and winget fetches each latest stable app.</p></article>
       </div>
-      <div class="safety-note"><span>🛡</span><div><b>Built on Windows’ own package manager</b><p>LaunchKit does not host or repackage software. Your script asks Microsoft winget to download apps from their configured sources at install time.</p></div></div>
+      <div class="safety-note"><span>🛡</span><div><b id="package-title">Built on Windows’ own package manager</b><p id="package-copy">LaunchKit does not host or repackage software. Your script asks Microsoft winget to download apps from their configured sources at install time.</p></div></div>
     </section>
 
     <section class="about" id="about">
@@ -81,10 +82,10 @@
     <section class="faq">
       <div class="section-heading centered"><div><span class="kicker">QUESTIONS, ANSWERED</span><h2>Good to know</h2></div></div>
       <div class="faq-list">
-        <details><summary>How are apps kept up to date?<span>+</span></summary><p>The downloaded script does not contain app installers. When you run it, winget looks up each package and downloads the current stable release from its configured source.</p></details>
+        <details><summary>How are apps kept up to date?<span>+</span></summary><p id="update-answer">The downloaded script does not contain app installers. When you run it, winget looks up each package and downloads the current stable release from its configured source.</p></details>
         <details><summary>Is LaunchKit really free?<span>+</span></summary><p>Yes. LaunchKit has no subscription and does not charge for downloads. Clearly labeled ads are intended to cover operating costs.</p></details>
         <details><summary>Is the downloaded script safe?<span>+</span></summary><p>The script is plain text, so you can inspect it before running it. It uses standard winget commands and lists every package ID you selected. You should still review any script before running it as administrator.</p></details>
-        <details><summary>Which versions of Windows work?<span>+</span></summary><p>LaunchKit is intended for Windows 10 (version 1809 or newer) and Windows 11 systems with Microsoft App Installer and winget available.</p></details>
+        <details><summary id="compat-question">Which versions of Windows work?<span>+</span></summary><p id="compat-answer">LaunchKit is intended for Windows 10 (version 1809 or newer) and Windows 11 systems with Microsoft App Installer and winget available.</p></details>
       </div>
     </section>
   </main>
@@ -93,6 +94,6 @@
 
   <div class="tray" id="tray" aria-live="polite"><div class="tray-inner"><div class="selection"><div class="stack" id="stack"></div><span><b id="selected-count">0 apps selected</b><small id="selection-note">Choose at least one app to begin</small></span></div><div class="tray-actions"><button id="clear" type="button">Clear</button><button class="download" id="download" type="button" disabled>Download my kit <span>↓</span></button></div></div></div>
   <div class="toast" id="toast" role="status">Your LaunchKit is downloading!</div>
-  <script src="app.js"></script>
+  <script src="app-v2.js"></script>
 </body>
 </html>
