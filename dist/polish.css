@@ -1,0 +1,85 @@
+.pack > span {
+  overflow: hidden;
+  border: 1px solid #dce7ef;
+  background: #fff;
+}
+
+.pack > span img {
+  display: block;
+  width: 67%;
+  height: 67%;
+  object-fit: contain;
+}
+
+html {
+  interpolate-size: allow-keywords;
+}
+
+.faq-list details {
+  padding-inline: 16px;
+  border-radius: 10px;
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.faq-list details:hover,
+.faq-list details[open] {
+  background: #f6f9fc;
+}
+
+.faq-list summary {
+  padding-block: 4px;
+}
+
+.faq-list summary span {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  transition: transform .28s ease, background-color .28s ease, color .28s ease;
+}
+
+.faq-list details[open] summary span {
+  transform: rotate(45deg);
+  background: #e6f1ff;
+  color: #1777ff;
+}
+
+.faq-list details::details-content {
+  overflow: hidden;
+  block-size: 0;
+  opacity: 0;
+  transition: block-size .34s ease, opacity .28s ease, content-visibility .34s allow-discrete;
+}
+
+.faq-list details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.faq-list details p {
+  transform: translateY(-6px);
+  transition: transform .34s ease;
+}
+
+.faq-list details[open] p {
+  transform: translateY(0);
+}
+
+html[data-theme="dark"] .faq-list details:hover,
+html[data-theme="dark"] .faq-list details[open] {
+  background: #101f30;
+}
+
+html[data-theme="dark"] .faq-list details[open] summary span {
+  background: #12345c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list details,
+  .faq-list summary span,
+  .faq-list details::details-content,
+  .faq-list details p {
+    transition: none;
+  }
+}
