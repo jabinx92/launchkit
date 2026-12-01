@@ -1,0 +1,30 @@
+.app-icon,
+.app-card .app-icon {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #e1e8ed;
+  background: #fff;
+  color: #fff;
+}
+
+.app-icon img {
+  display: block;
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.app-icon .icon-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: var(--app-color);
+  color: #fff;
+  font-size: 11px;
+}
+
+.app-icon .icon-fallback[hidden] {
+  display: none;
+}
