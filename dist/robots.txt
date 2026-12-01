@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://launchkit-pc-app-installer.jabinx92.chatgpt.site/sitemap.xml

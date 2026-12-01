@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchKit — Install All Your Windows Apps at Once</title>
+  <meta name="description" content="Pick your favorite Windows apps and download one free PowerShell installer. LaunchKit uses winget to fetch the latest stable versions from trusted publishers.">
+  <meta name="keywords" content="install multiple apps at once, Windows app installer, new PC setup, winget installer, free software installer">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="LaunchKit — Your new PC, ready in minutes">
+  <meta property="og:description" content="Choose your apps. Download one installer. Get the latest stable versions with winget.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://launchkit-pc-app-installer.jabinx92.chatgpt.site/">
+  <link rel="canonical" href="https://launchkit-pc-app-installer.jabinx92.chatgpt.site/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LaunchKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free tool to create one winget-powered installer for multiple Windows apps."}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="LaunchKit home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Launch<span>Kit</span></span></a>
+    <nav aria-label="Primary navigation"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+    <a class="nav-cta" href="#apps">Build my kit</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Free forever · No account needed</div>
+        <h1>Your new PC.<br><em>Ready in minutes.</em></h1>
+        <p class="hero-lede">Choose the apps you love. We’ll create one clean installer that fetches the latest stable versions—without the busywork.</p>
+        <div class="hero-actions"><a class="button primary" href="#apps">Choose your apps</a><a class="button secondary" href="#how">See how it works</a></div>
+        <div class="trust-row"><span>✓ Latest stable versions</span><span>✓ No bundled junk</span><span>✓ Powered by winget</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Preview of the LaunchKit app selection experience">
+        <div class="window">
+          <div class="window-bar"><div><b></b><b></b><b></b></div><span>My LaunchKit</span><small>6 apps selected</small></div>
+          <div class="window-body">
+            <div class="mini-card selected"><span class="app-icon chrome">C</span><div><b>Google Chrome</b><small>Browser</small></div><i>✓</i></div>
+            <div class="mini-card selected"><span class="app-icon vscode">&lt;/&gt;</span><div><b>Visual Studio Code</b><small>Developer tools</small></div><i>✓</i></div>
+            <div class="mini-card selected"><span class="app-icon spotify">●</span><div><b>Spotify</b><small>Music</small></div><i>✓</i></div>
+            <div class="mini-card"><span class="app-icon discord">D</span><div><b>Discord</b><small>Communication</small></div><i>+</i></div>
+            <div class="download-preview"><span><b>Ready when you are</b><small>One small script. All your apps.</small></span><strong>Download kit</strong></div>
+          </div>
+        </div>
+        <div class="float-badge badge-one"><span>✓</span><div><b>Always current</b><small>winget checks at install time</small></div></div>
+        <div class="float-badge badge-two"><span>⚡</span><div><b>6 apps</b><small>ready to install</small></div></div>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="Advertisement"><span>ADVERTISEMENT</span><p>Your ad could be here</p><small>Ads help keep LaunchKit free for everyone.</small></aside>
+
+    <section class="builder" id="apps">
+      <div class="section-heading"><div><span class="kicker">BUILD YOUR KIT</span><h2>Pick the apps you want</h2><p>Search the catalog or start with a hand-picked collection.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search apps..." autocomplete="off" aria-label="Search apps"></label></div>
+      <div class="packs" id="packs" aria-label="Starter packs"></div>
+      <div class="filters" id="filters" aria-label="Filter by category"></div>
+      <div class="app-grid" id="app-grid" aria-live="polite"></div>
+      <p class="empty" id="empty" hidden>No apps match that search. Try another word.</p>
+      <button class="show-more" id="show-more" type="button">Show all apps</button>
+    </section>
+
+    <section class="how" id="how">
+      <div class="section-heading centered"><div><span class="kicker">SIMPLE BY DESIGN</span><h2>From empty desktop to ready to go</h2><p>Three small steps. No account, no subscription, no confusing setup.</p></div></div>
+      <div class="steps">
+        <article><span class="step-icon">⌕</span><small>STEP 1</small><h3>Choose your apps</h3><p>Pick individual programs or use a starter pack made for work, gaming, or development.</p></article>
+        <article><span class="step-icon">↓</span><small>STEP 2</small><h3>Download your kit</h3><p>LaunchKit creates a readable PowerShell script containing only your selected app IDs.</p></article>
+        <article><span class="step-icon">⚡</span><small>STEP 3</small><h3>Run it once</h3><p>Right-click the file, run with PowerShell, and winget fetches each latest stable app.</p></article>
+      </div>
+      <div class="safety-note"><span>🛡</span><div><b>Built on Windows’ own package manager</b><p>LaunchKit does not host or repackage software. Your script asks Microsoft winget to download apps from their configured sources at install time.</p></div></div>
+    </section>
+
+    <section class="about" id="about">
+      <div><span class="kicker">WHY LAUNCHKIT?</span><h2>Free means free.<br><em>No catch.</em></h2></div>
+      <div class="about-copy"><p>Setting up a computer should not cost money or take all afternoon. LaunchKit is free to use—no trial, no premium tier, and no account wall.</p><p>Small, clearly labeled ads help cover hosting and maintenance. They never change which apps appear in your installer.</p><div class="promise"><span>♡</span><p><b>Our promise</b><br>No sneaky installers. No selling your selection. Just a faster way to get your PC ready.</p></div></div>
+    </section>
+
+    <section class="faq">
+      <div class="section-heading centered"><div><span class="kicker">QUESTIONS, ANSWERED</span><h2>Good to know</h2></div></div>
+      <div class="faq-list">
+        <details><summary>How are apps kept up to date?<span>+</span></summary><p>The downloaded script does not contain app installers. When you run it, winget looks up each package and downloads the current stable release from its configured source.</p></details>
+        <details><summary>Is LaunchKit really free?<span>+</span></summary><p>Yes. LaunchKit has no subscription and does not charge for downloads. Clearly labeled ads are intended to cover operating costs.</p></details>
+        <details><summary>Is the downloaded script safe?<span>+</span></summary><p>The script is plain text, so you can inspect it before running it. It uses standard winget commands and lists every package ID you selected. You should still review any script before running it as administrator.</p></details>
+        <details><summary>Which versions of Windows work?<span>+</span></summary><p>LaunchKit is intended for Windows 10 (version 1809 or newer) and Windows 11 systems with Microsoft App Installer and winget available.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>Launch<span>Kit</span></span></a><p>Set up your Windows PC, without the busywork.</p><div><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#about">About</a><a href="#privacy">Privacy</a></div><small>© 2026 LaunchKit. Not affiliated with Microsoft. App names belong to their respective owners.</small></footer>
+
+  <div class="tray" id="tray" aria-live="polite"><div class="tray-inner"><div class="selection"><div class="stack" id="stack"></div><span><b id="selected-count">0 apps selected</b><small id="selection-note">Choose at least one app to begin</small></span></div><div class="tray-actions"><button id="clear" type="button">Clear</button><button class="download" id="download" type="button" disabled>Download my kit <span>↓</span></button></div></div></div>
+  <div class="toast" id="toast" role="status">Your LaunchKit is downloading!</div>
+  <script src="app.js"></script>
+</body>
+</html>
