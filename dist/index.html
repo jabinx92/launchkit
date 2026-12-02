@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LaunchKit — Install All Your Windows Apps at Once</title>
-  <meta name="description" content="Pick your favorite Windows apps and download one free PowerShell installer. LaunchKit uses winget to fetch the latest stable versions from trusted publishers.">
+  <meta name="description" content="Pick your favorite Windows apps and download one simple LaunchKit installer. It fetches the latest stable versions without opening a terminal.">
   <meta name="keywords" content="install multiple apps at once, Windows app installer, new PC setup, winget installer, free software installer">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#07111f">
@@ -47,7 +47,7 @@
             <div class="mini-card selected"><span class="app-icon"><img src="https://api.iconify.design/logos/visual-studio-code.svg" alt=""></span><div><b>Visual Studio Code</b><small>Developer tools</small></div><i>✓</i></div>
             <div class="mini-card selected"><span class="app-icon"><img src="https://api.iconify.design/logos/spotify-icon.svg" alt=""></span><div><b>Spotify</b><small>Music</small></div><i>✓</i></div>
             <div class="mini-card"><span class="app-icon"><img src="https://api.iconify.design/logos/discord-icon.svg" alt=""></span><div><b>Discord</b><small>Communication</small></div><i>+</i></div>
-            <div class="download-preview"><span><b>Ready when you are</b><small>One small script. All your apps.</small></span><strong>Download kit</strong></div>
+            <div class="download-preview"><span><b>Ready when you are</b><small>One small installer. All your apps.</small></span><strong>Download kit</strong></div>
           </div>
         </div>
         <div class="float-badge badge-one"><span>✓</span><div><b>Always current</b><small id="package-check">winget checks at install time</small></div></div>
@@ -70,10 +70,10 @@
       <div class="section-heading centered"><div><span class="kicker">SIMPLE BY DESIGN</span><h2>From empty desktop to ready to go</h2><p>Three small steps. No account, no subscription, no confusing setup.</p></div></div>
       <div class="steps">
         <article><span class="step-icon">⌕</span><small>STEP 1</small><h3>Choose your apps</h3><p>Pick individual programs or use a starter pack made for work, gaming, or development.</p></article>
-        <article><span class="step-icon">↓</span><small>STEP 2</small><h3>Download your kit</h3><p id="step-two-copy">LaunchKit creates a readable PowerShell script containing only your selected app IDs.</p></article>
-        <article><span class="step-icon">⚡</span><small>STEP 3</small><h3>Run it once</h3><p id="step-three-copy">Right-click the file, run with PowerShell, and winget fetches each latest stable app.</p></article>
+        <article><span class="step-icon">↓</span><small>STEP 2</small><h3>Download your kit</h3><p id="step-two-copy">LaunchKit creates a small Windows app containing your selected app IDs.</p></article>
+        <article><span class="step-icon">⚡</span><small>STEP 3</small><h3>Run it once</h3><p id="step-three-copy">Double-click LaunchKit.exe and follow the friendly progress window—no terminal required.</p></article>
       </div>
-      <div class="safety-note"><span>🛡</span><div><b id="package-title">Built on Windows’ own package manager</b><p id="package-copy">LaunchKit does not host or repackage software. Your script asks Microsoft winget to download apps from their configured sources at install time.</p></div></div>
+      <div class="safety-note"><span>🛡</span><div><b id="package-title">Built on Windows’ own package manager</b><p id="package-copy">LaunchKit does not host or repackage software. The installer asks Microsoft winget to fetch current apps in the background.</p></div></div>
     </section>
 
     <section class="about" id="about">
@@ -84,9 +84,9 @@
     <section class="faq">
       <div class="section-heading centered"><div><span class="kicker">QUESTIONS, ANSWERED</span><h2>Good to know</h2></div></div>
       <div class="faq-list">
-        <details><summary>How are apps kept up to date?<span>+</span></summary><p id="update-answer">The downloaded script does not contain app installers. When you run it, winget looks up each package and downloads the current stable release from its configured source.</p></details>
+        <details><summary>How are apps kept up to date?<span>+</span></summary><p id="update-answer">LaunchKit.exe does not contain old app installers. When it runs, winget looks up each package and downloads the current stable release.</p></details>
         <details><summary>Is LaunchKit really free?<span>+</span></summary><p>Yes. LaunchKit has no subscription and does not charge for downloads. Clearly labeled ads are intended to cover operating costs.</p></details>
-        <details><summary>Is the downloaded script safe?<span>+</span></summary><p>The script is plain text, so you can inspect it before running it. It uses standard winget commands and lists every package ID you selected. You should still review any script before running it as administrator.</p></details>
+        <details><summary id="safety-question">Is the downloaded installer safe?<span>+</span></summary><p id="safety-answer">This prototype uses standard winget package IDs and does not contain third-party installers. It is currently an unsigned test build, so Windows may show a SmartScreen warning. Production releases should be code-signed.</p></details>
         <details><summary id="compat-question">Which versions of Windows work?<span>+</span></summary><p id="compat-answer">LaunchKit is intended for Windows 10 (version 1809 or newer) and Windows 11 systems with Microsoft App Installer and winget available.</p></details>
       </div>
     </section>
