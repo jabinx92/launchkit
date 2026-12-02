@@ -28,6 +28,7 @@ namespace LaunchKitInstaller
         {
             apps = selectedApps;
             Text = "LaunchKit Installer — Test Build";
+            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             ClientSize = new Size(620, 520);
             MinimumSize = new Size(560, 480);
             StartPosition = FormStartPosition.CenterScreen;
