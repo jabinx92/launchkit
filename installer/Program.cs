@@ -118,28 +118,57 @@ namespace LaunchKitInstaller
             }
 
             var failures = new List<string>();
+            var skipped = new List<string>();
+            var installed = new List<string>();
             for (var index = 0; index < apps.Count; index++)
             {
                 var app = apps[index];
-                status.Text = "Installing " + app.name + " — " + (index + 1) + " of " + apps.Count;
                 appList.SelectedIndex = index;
+                status.Text = "Checking " + app.name + " — " + (index + 1) + " of " + apps.Count;
+                var isAlreadyInstalled = await CommandSucceeds("list --id \"" + app.id.Replace("\"", "") + "\" --exact --accept-source-agreements --disable-interactivity");
+                if (isAlreadyInstalled)
+                {
+                    skipped.Add(app.name);
+                    appList.Items[index] = app.name + " — already installed";
+                    status.Text = app.name + " is already installed — skipping";
+                    progress.Value = index + 1;
+                    await Task.Delay(350);
+                    continue;
+                }
+
+                status.Text = "Installing " + app.name + " — " + (index + 1) + " of " + apps.Count;
                 var arguments = "install --id \"" + app.id.Replace("\"", "") + "\" --exact --silent --accept-package-agreements --accept-source-agreements --disable-interactivity";
-                if (!await CommandSucceeds(arguments)) failures.Add(app.name);
+                if (await CommandSucceeds(arguments))
+                {
+                    installed.Add(app.name);
+                    appList.Items[index] = app.name + " — installed";
+                }
+                else
+                {
+                    failures.Add(app.name);
+                    appList.Items[index] = app.name + " — needs attention";
+                }
                 progress.Value = index + 1;
             }
 
             if (failures.Count == 0)
             {
-                status.Text = "All selected apps are installed.";
+                status.Text = "Finished — " + installed.Count + " installed, " + skipped.Count + " already on this PC.";
                 installButton.Text = "Done";
-                MessageBox.Show("Your LaunchKit setup is complete.", "LaunchKit finished", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                var summary = "Your LaunchKit setup is complete.";
+                if (installed.Count > 0) summary += "\n\nInstalled:\n" + string.Join("\n", installed.ToArray());
+                if (skipped.Count > 0) summary += "\n\nAlready installed — skipped:\n" + string.Join("\n", skipped.ToArray());
+                MessageBox.Show(summary, "LaunchKit finished", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                status.Text = "Finished with " + failures.Count + " app(s) needing attention.";
+                status.Text = "Finished — " + installed.Count + " installed, " + skipped.Count + " skipped, " + failures.Count + " need attention.";
                 installButton.Text = "Try again";
                 installButton.Enabled = true;
-                MessageBox.Show("These apps could not be installed automatically:\n\n" + string.Join("\n", failures.ToArray()) + "\n\nYou can try again or install them directly from their publisher.", "LaunchKit finished with issues", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                var summary = "These apps could not be installed automatically:\n\n" + string.Join("\n", failures.ToArray());
+                if (skipped.Count > 0) summary += "\n\nAlready installed — skipped:\n" + string.Join("\n", skipped.ToArray());
+                summary += "\n\nYou can try again or install the failed apps directly from their publisher.";
+                MessageBox.Show(summary, "LaunchKit finished with issues", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
